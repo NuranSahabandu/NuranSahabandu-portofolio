@@ -28,4 +28,4 @@ cd my-portofolio
 npm install && npm run dev
 ```
 
-© 2025 Nuran Sahabandu
+© 2026 Nuran Sahabandu
