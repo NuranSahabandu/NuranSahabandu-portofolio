@@ -39,11 +39,8 @@ export default function AboutContent() {
           // about
         </p>
         <p className="text-xl sm:text-2xl text-text leading-relaxed">
-          2nd-year IT student at SLIIT exploring the full stack — from mobile apps to AI
-          models.{" "}
-          <span className="text-green">
-            I build things that work and look good doing it.
-          </span>
+          Building things with code. Full-stack, mobile, AI — whatever the problem needs. Currently 2nd year at SLIIT.{" "}
+  
         </p>
       </motion.div>
 
