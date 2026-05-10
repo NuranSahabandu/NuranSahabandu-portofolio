@@ -14,25 +14,39 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Project Alpha",
-    description: "A full-stack web app built during coursework.",
-    tech: ["Next.js", "TypeScript", "Supabase"],
+    title: "Workout Buddy",
+    description: "A full-stack workout tracker with JWT authentication, bcrypt password hashing, per-user CRUD operations, and React Context API for state management.",
+    tech: ["MongoDB", "Express", "React", "Node.js", "JWT", "bcrypt"],
     type: "web",
-    githubUrl: "#",
+    githubUrl: "https://github.com/NuranSahabandu/workout-buddy-mern",
   },
   {
-    title: "Project Beta",
-    description: "A cross-platform mobile app for task management.",
-    tech: ["Flutter", "Firebase", "Dart"],
+    title: "Shelfie App",
+    description: "A React Native reading list app for tracking books, built with Expo Router for navigation and Appwrite as the backend.",
+    tech: ["React Native", "Expo Router", "Appwrite", "JavaScript"],
     type: "mobile",
-    githubUrl: "#",
+    githubUrl: "https://github.com/NuranSahabandu/Shelfie-App",
   },
   {
-    title: "Project Gamma",
-    description: "An ML model that classifies images using a CNN.",
-    tech: ["Python", "TensorFlow", "Pandas"],
-    type: "ai",
-    githubUrl: "#",
+    title: "LankaBuy",
+    description: "A user and product management module built for a university project, featuring full CRUD operations with a Java Spring Boot backend and vanilla frontend.",
+    tech: ["Java", "Spring Boot", "HTML", "CSS", "JavaScript"],
+    type: "web",
+    githubUrl: "https://github.com/NuranSahabandu/LankaBuy",
+  },
+  {
+    title: "Share Prompts",
+    description: "A full-stack AI prompt sharing platform currently in development, with Google OAuth authentication and a community-driven prompt library.",
+    tech: ["Next.js", "TypeScript", "MongoDB", "Google Auth"],
+    type: "web",
+    githubUrl: "https://github.com/NuranSahabandu/share_prompts",
+  },
+  {
+    title: "Smart Laundry Platform",
+    description: "A full-stack platform for managing self-service and full-service laundry operations with real-time machine monitoring, reservations, payments, and analytics. Features both web and mobile frontends sharing the same backend.",
+    tech: ["TypeScript", "Node.js", "Express", "MongoDB", "JWT", "React Native"],
+    type: "web",
+    githubUrl: "https://github.com/NuranSahabandu/smart-laundry-platform",
   },
 ];
 
@@ -63,7 +77,6 @@ const filters: Array<{ id: Filter; label: string; active: string }> = [
   { id: "all",    label: "All",    active: "border-text/40    text-text        bg-text/5" },
   { id: "web",    label: "Web",    active: "border-green/40   text-green       bg-green/5" },
   { id: "mobile", label: "Mobile", active: "border-blue/40    text-blue        bg-blue/5" },
-  { id: "ai",     label: "AI",     active: "border-purple-500/40 text-purple-400 bg-purple-500/5" },
 ];
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {

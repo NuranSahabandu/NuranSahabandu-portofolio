@@ -49,12 +49,12 @@ export default function Hero() {
       <ParticleBackground />
 
       {/* Status pill */}
-      <div className="absolute top-6 right-6 flex items-center gap-2 rounded-full border border-green/30 bg-surface px-4 py-1.5">
+      {/* <div className="absolute top-6 right-6 flex items-center gap-2 rounded-full border border-green/30 bg-surface px-4 py-1.5">
         <span className="h-2 w-2 rounded-full bg-green animate-pulse" />
         <span className="font-mono text-green text-xs tracking-wide">
           Available for internships 2025
         </span>
-      </div>
+      </div> */}
 
       {/* Main content */}
       <div className="relative z-10 flex flex-col items-center text-center gap-4">

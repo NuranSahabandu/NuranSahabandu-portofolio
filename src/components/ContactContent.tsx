@@ -92,20 +92,20 @@ export default function ContactContent() {
           whileInView="visible"
           viewport={vp}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.22 }}
-          className="flex items-center gap-10"
+          className="flex flex-wrap justify-center items-center gap-10"
         >
           <a
-            href="https://github.com/nuransahabandu"
+            href="https://github.com/NuranSahabandu"
             className="flex items-center gap-2.5 text-muted hover:text-text transition-colors duration-150"
             target="_blank"
             rel="noopener noreferrer"
           >
             <GitHubIcon />
-            <span className="font-mono text-sm">nuransahabandu</span>
+            <span className="font-mono text-sm">NuranSahabandu</span>
           </a>
 
           <a
-            href="#"
+            href="https://www.linkedin.com/in/nuran-sahabandu-24816a317"
             className="flex items-center gap-2.5 text-muted hover:text-text transition-colors duration-150"
             target="_blank"
             rel="noopener noreferrer"
@@ -113,6 +113,8 @@ export default function ContactContent() {
             <LinkedInIcon />
             <span className="font-mono text-sm">Nuran Sahabandu</span>
           </a>
+
+          <span className="font-mono text-sm text-muted">+94 76 866 0480</span>
         </motion.div>
       </div>
 

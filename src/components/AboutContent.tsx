@@ -17,8 +17,10 @@ const stats = [
 
 const learning = [
   { icon: "▲", name: "Next.js 16" },
-  { icon: "◆", name: "Flutter" },
-  { icon: "⬡", name: "Machine Learning" },
+  { icon: "⬢", name: "MERN Stack" },
+  { icon: "◈", name: "React Native + Expo" },
+  { icon: "◎", name: "Machine Learning" },
+  { icon: "☕", name: "Java + Spring Boot" },
 ] as const;
 
 export default function AboutContent() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface SkillCategory {
   id: string;
@@ -9,15 +9,15 @@ interface SkillCategory {
 }
 
 const categories: SkillCategory[] = [
-  { id: "languages", label: "// languages", skills: ["JavaScript", "TypeScript", "Python", "Java", "Dart"] },
+  { id: "languages", label: "// languages", skills: ["JavaScript", "TypeScript", "Python", "Java"] },
   { id: "frontend",  label: "// frontend",  skills: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"] },
-  { id: "mobile",    label: "// mobile",    skills: ["Flutter", "React Native"] },
-  { id: "backend",   label: "// backend",   skills: ["Node.js", "Express", "FastAPI"] },
+  { id: "mobile",    label: "// mobile",    skills: ["React Native"] },
+  { id: "backend",   label: "// backend",   skills: ["Node.js", "Express", "Spring Boot"] },
   { id: "ai-ml",     label: "// ai / ml",   skills: ["TensorFlow", "scikit-learn", "Pandas", "NumPy"] },
-  { id: "tools",     label: "// tools",     skills: ["Git", "Docker", "Firebase", "Supabase"] },
+  { id: "tools",     label: "// tools",     skills: ["Git", "Postman", "MySQL", "MongoDB"] },
 ];
 
-const rowVariants: Variants = {
+const rowVariants = {
   hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
@@ -31,7 +31,7 @@ const rowVariants: Variants = {
   },
 };
 
-const badgeVariants: Variants = {
+const badgeVariants = {
   hidden:  { opacity: 0, x: -10 },
   visible: { opacity: 1, x: 0, transition: { duration: 0.25, ease: "easeOut" } },
 };
