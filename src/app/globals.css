@@ -23,6 +23,24 @@ body {
   font-family: var(--font-sans);
 }
 
+@keyframes scan {
+  from { transform: translateY(-100%); opacity: 1; }
+  to   { transform: translateY(350%);  opacity: 0; }
+}
+
+.scanline-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+}
+
+.project-card:hover .scanline-sweep {
+  animation: scan 0.8s ease-in-out forwards;
+}
+
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }

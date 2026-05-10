@@ -1,15 +1,19 @@
+import ProjectsContent from "@/components/ProjectsContent";
+
 export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen flex flex-col items-center justify-center px-8 bg-surface"
+      className="relative min-h-screen flex items-center justify-center px-8 py-24 bg-surface overflow-hidden"
     >
-      <p className="font-mono text-blue text-sm tracking-widest uppercase">
-        // projects
-      </p>
-      <h2 className="mt-4 text-3xl sm:text-5xl font-semibold text-text">
-        Projects — placeholder
-      </h2>
+      <span
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-bold text-[18vw] text-text opacity-[0.03] select-none pointer-events-none whitespace-nowrap leading-none"
+        aria-hidden="true"
+      >
+        PROJECTS
+      </span>
+
+      <ProjectsContent />
     </section>
   );
 }
