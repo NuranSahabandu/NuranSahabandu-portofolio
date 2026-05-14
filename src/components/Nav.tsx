@@ -38,18 +38,28 @@ export default function Nav() {
           NS
         </a>
 
-        <ul className="flex items-center gap-6 sm:gap-8">
-          {links.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="font-mono text-muted text-sm hover:text-text transition-colors duration-150"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-6 sm:gap-8">
+          <ul className="flex items-center gap-6 sm:gap-8">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="font-mono text-muted text-sm hover:text-text transition-colors duration-150"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="/Nuran-Sahabandu_CV.pdf"
+            download="Nuran-Sahabandu_CV.pdf"
+            className="font-mono text-xs tracking-widest uppercase border border-green/40 text-green rounded-full px-4 py-1.5 hover:bg-green/10 transition-colors duration-150 whitespace-nowrap"
+          >
+            Download CV
+          </a>
+        </div>
       </div>
     </motion.nav>
   );
