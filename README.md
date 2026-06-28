@@ -14,6 +14,9 @@ Next.js 16 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Framer Mo
 
 | Project | Stack |
 |---|---|
+| [RAG-pdf-ingest](https://github.com/NuranSahabandu/pdf-rag-inngest) | FastAPI, Inngest, Qdrant, Google Gemini, Streamlit |
+| [node-quiz-cli](https://github.com/NuranSahabandu/node-quiz-cli) | Node.js, JavaScript, npm |
+| [Gesture Mouse](https://github.com/NuranSahabandu/gesture-mouse) | Python, MediaPipe, OpenCV |
 | [Workout Buddy](https://github.com/NuranSahabandu/workout-buddy-mern) | MongoDB, Express, React, Node.js, JWT |
 | [Shelfie App](https://github.com/NuranSahabandu/Shelfie-App) | React Native, Expo Router, Appwrite |
 | [LankaBuy](https://github.com/NuranSahabandu/LankaBuy) | Java, Spring Boot, JavaScript |
