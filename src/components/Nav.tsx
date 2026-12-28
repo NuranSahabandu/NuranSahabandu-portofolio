@@ -1,66 +1,69 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { certifications, profile } from "@/content";
 
 const links = [
-  { label: "About",    href: "#about" },
-  { label: "Skills",   href: "#skills" },
+  { label: "Delivery", href: "#delivery" },
+  { label: "Experience", href: "#experience" },
+  ...(certifications.length ? [{ label: "Certifications", href: "#certifications" }] : []),
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
-  { label: "Contact",  href: "#contact" },
-] as const;
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handle = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", handle, { passive: true });
-    return () => window.removeEventListener("scroll", handle);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <motion.nav
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg/80 backdrop-blur-md border-b border-green/10"
-          : "bg-transparent"
-      }`}
-      initial={{ opacity: 0, y: -16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-    >
-      <div className="max-w-5xl mx-auto px-8 h-16 flex items-center justify-between">
-        <a
-          href="#hero"
-          className="font-mono text-green font-bold text-xl tracking-tight hover:opacity-70 transition-opacity duration-150"
-        >
-          NS
+    <header className="sticky top-0 z-20 bg-ground">
+      <nav aria-label="Main" className="shell flex min-h-16 flex-wrap items-center justify-between gap-x-6">
+        <a href="#top" className="py-3 text-lg font-bold">
+          {profile.name}
         </a>
 
-        <div className="flex items-center gap-6 sm:gap-8">
-          <ul className="flex items-center gap-6 sm:gap-8">
-            {links.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="font-mono text-muted text-sm hover:text-text transition-colors duration-150"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <button
+          ref={button}
+          type="button"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-3 min-h-11 cursor-pointer px-3 text-lg font-semibold lg:hidden"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
 
-          <a
-            href="/Nuran-Sahabandu_CV.pdf"
-            download="Nuran-Sahabandu_CV.pdf"
-            className="font-mono text-xs tracking-widest uppercase border border-green/40 text-green rounded-full px-4 py-1.5 hover:bg-green/10 transition-colors duration-150 whitespace-nowrap"
-          >
-            Download CV
-          </a>
-        </div>
-      </div>
-    </motion.nav>
+        <ul
+          id="menu"
+          className={`${open ? "grid" : "hidden"} w-full grid-cols-2 gap-x-6 pb-5 lg:flex lg:w-auto lg:gap-x-7 lg:pb-0`}
+        >
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)} className="link-quiet block py-3 text-lg lg:text-base">
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={profile.cv} download className="link-quiet block py-3 text-lg font-semibold lg:text-base">
+              Download CV
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 }
