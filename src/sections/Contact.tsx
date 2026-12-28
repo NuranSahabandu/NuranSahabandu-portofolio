@@ -9,7 +9,8 @@ export default function Contact() {
         </h2>
         <p className="mt-10">
           <a className="contact-email link-on-blue" href={`mailto:${profile.email}`}>
-            {profile.email}
+            {profile.email.split("@")[0]}
+            <wbr />@{profile.email.split("@")[1]}
           </a>
         </p>
         <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-2 text-2xl font-semibold">

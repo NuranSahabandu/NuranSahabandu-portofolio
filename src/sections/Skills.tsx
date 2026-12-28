@@ -8,10 +8,10 @@ export default function Skills() {
           Skills
         </h2>
         <dl className="mt-10">
-          {skills.map((group, i) => (
+          {skills.map((group) => (
             <div key={group.label} className="grid gap-x-8 gap-y-1 py-4 md:grid-cols-[13rem_minmax(0,1fr)]">
-              <dt className={i === 0 ? "pt-1 text-lg text-ice md:pt-3" : "text-lg text-ice"}>{group.label}</dt>
-              <dd className={i === 0 ? "skills-lead" : "text-xl"}>{group.items.join(", ")}</dd>
+              <dt className="text-lg text-ice">{group.label}</dt>
+              <dd className="text-xl">{group.items.join(", ")}</dd>
             </div>
           ))}
         </dl>

@@ -1,4 +1,4 @@
-import RouteMap from "@/components/RouteMap";
+import BranchLines from "@/components/BranchLines";
 import { profile } from "@/content";
 
 export default function Hero() {
@@ -9,11 +9,16 @@ export default function Hero() {
           Nuran <span>Sahabandu</span>
         </h1>
         <p>{profile.role}</p>
-        <a className="button hero-cv" href={profile.cv} download>
-          Download CV
-        </a>
+        <div className="hero-actions">
+          <a className="button" href={profile.cv} download>
+            Download CV
+          </a>
+          <a className="link hero-email" href={`mailto:${profile.email}`}>
+            Email me
+          </a>
+        </div>
       </div>
-      <RouteMap />
+      <BranchLines />
     </section>
   );
 }

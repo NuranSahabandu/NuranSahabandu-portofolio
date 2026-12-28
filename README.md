@@ -1,6 +1,6 @@
 # Nuran Sahabandu — Portfolio
 
-The portfolio of a software engineering undergraduate and full-stack developer focused on DevOps. The home page draws the route a change takes from Git to a running cluster as a branching line map.
+The portfolio of a software engineering undergraduate and full-stack developer focused on DevOps.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?style=flat-square&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss) ![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?style=flat-square&logo=vercel)
 

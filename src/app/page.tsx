@@ -1,5 +1,4 @@
 import Hero from "@/sections/Hero";
-import Delivery from "@/sections/Delivery";
 import Experience from "@/sections/Experience";
 import Certifications from "@/sections/Certifications";
 import Skills from "@/sections/Skills";
@@ -11,7 +10,6 @@ export default function Home() {
   return (
     <main id="content" tabIndex={-1}>
       <Hero />
-      <Delivery />
       <Experience />
       <Certifications />
       <Skills />

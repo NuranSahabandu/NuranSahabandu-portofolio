@@ -41,6 +41,12 @@
     outline-offset: 4px;
   }
 
+  p,
+  dd,
+  h3 {
+    text-wrap: pretty;
+  }
+
   main:focus {
     outline: none;
   }
@@ -92,6 +98,7 @@
 
   .skip:focus {
     top: 0.75rem;
+    outline-color: var(--color-ice);
   }
 
   /* Links and controls */
@@ -113,7 +120,8 @@
     text-decoration-thickness: 3px;
   }
 
-  .link-quiet:hover {
+  .link-quiet:hover,
+  .link-quiet[aria-current] {
     text-decoration-line: underline;
     text-decoration-color: var(--color-blue);
   }
@@ -149,24 +157,7 @@
     outline-color: var(--color-text);
   }
 
-  .filter {
-    color: var(--color-muted);
-    text-underline-offset: 0.4em;
-    text-decoration-thickness: 3px;
-  }
-
-  .filter:hover {
-    color: var(--color-text);
-  }
-
-  .filter[aria-pressed="true"] {
-    color: var(--color-text);
-    font-weight: 700;
-    text-decoration-line: underline;
-    text-decoration-color: var(--color-blue);
-  }
-
-  .skills-lead {
+  .text-lead {
     font-size: clamp(1.625rem, 3.6vw, 2.75rem);
     font-weight: 700;
     font-stretch: 86%;
@@ -176,9 +167,12 @@
   }
 
   .contact-email {
-    font-size: clamp(1.1875rem, 4.6vw, 3rem);
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-size: clamp(1.5rem, 4.6vw, 3rem);
     font-weight: 700;
     font-stretch: 86%;
+    line-height: 1.25;
   }
 
   /* Hero */
@@ -213,291 +207,83 @@
     line-height: 1.4;
   }
 
-  .hero-cv {
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
     margin-top: 1.4rem;
   }
 
-  /* Route map */
-  .route-map svg {
-    overflow: visible;
+  .hero-email {
+    padding-block: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
   }
 
-  .route-lines path,
-  .route-trace {
+  /* Branch lines behind and below the hero text */
+  .branch-lines {
+    display: block;
+    width: 100%;
+    height: clamp(10rem, 27.8vw, 34rem);
+  }
+
+  .branch-lines path {
     fill: none;
-    stroke-width: 22;
-    stroke-linecap: round;
+    stroke: var(--color-rule);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
   }
 
-  .route-lines {
-    transition: opacity 0.25s;
-  }
-
-  [data-tracing] .route-lines {
-    opacity: 0.38;
-  }
-
-  .route-lines [data-line="main"] {
-    stroke: var(--color-blue);
-  }
-
-  .route-lines [data-line="checks"] {
-    stroke: var(--color-ice);
-  }
-
-  .route-lines [data-line="traffic"] {
+  .branch-lines .branch-main {
     stroke: var(--color-deep);
   }
 
-  .route-lines [data-line="machines"] {
-    stroke: var(--color-text);
+  .branch-lines circle {
+    fill: var(--color-ground);
+    stroke: var(--color-deep);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
   }
 
-  .route-trace {
+  .branch-lines .branch-head {
+    fill: var(--color-blue);
     stroke: var(--color-blue);
   }
 
-  .route-ring {
-    fill: var(--color-ground);
-    stroke: var(--color-text);
-    stroke-width: 7;
-    transition: fill 0.2s;
-  }
-
-  .route-ring[data-active] {
-    fill: var(--color-blue);
-  }
-
-  .route-map a {
-    font-size: 1.125rem;
-    font-weight: 500;
-    text-underline-offset: 0.25em;
-    text-decoration-thickness: 3px;
-  }
-
-  .route-map a[data-lead] {
-    font-size: 1.375rem;
-    font-weight: 700;
-  }
-
-  .route-map a:hover {
-    text-decoration-line: underline;
-    text-decoration-color: var(--color-blue);
-  }
-
-  .route-wide {
-    display: none;
-  }
-
-  .route-tall {
-    display: flex;
-    padding-inline: clamp(1.25rem, 2.8vw, 2.5rem);
-  }
-
-  .route-tall svg {
-    flex: none;
-  }
-
-  .route-tall .route-lines path,
-  .route-tall .route-trace {
-    stroke-width: 11;
-  }
-
-  .route-tall .route-ring {
-    stroke-width: 4;
-  }
-
-  .route-tall a {
-    display: flex;
-    align-items: center;
-    height: 48px;
-    padding-inline: 0.5rem 1rem;
-  }
-
-  @media (min-width: 40rem) and (max-width: 63.99rem) {
+  @media (min-width: 48rem) {
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding-block: 1.5rem 0;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .hero {
-      position: relative;
-      padding-bottom: 1.5rem;
+      padding-bottom: 1rem;
     }
 
     .hero-text {
       position: relative;
+      z-index: 1;
       padding-block: 1.5rem 0;
     }
 
     .hero-text p {
-      max-width: min(33ch, 34vw);
+      max-width: 33ch;
       font-size: 1.3125rem;
     }
 
-    .hero-cv {
-      position: absolute;
-      left: clamp(1.25rem, 2.8vw, 2.5rem);
-      /* Just under the Git label: the main line sits 15.7vw below the text block. */
-      top: calc(100% + min(15.7vw, 14.1rem) + 5.5rem);
-      z-index: 2;
-      margin: 0;
-    }
-
-    .route-tall {
-      display: none;
-    }
-
-    .route-wide {
-      display: block;
-      position: relative;
-      max-width: 90rem;
-      margin: calc(-1 * min(10vw, 9rem)) auto 0;
-    }
-
-    .route-wide svg {
-      display: block;
-      width: 100%;
-    }
-
-    .route-wide li {
-      position: absolute;
-      transform: translate(-1.1rem, 1.25rem);
-      white-space: nowrap;
-    }
-
-    .route-wide li[data-label="above"] {
-      transform: translate(-1.1rem, calc(-100% - 1.25rem));
-    }
-
-    .route-wide a {
-      display: block;
-      padding-block: 0.25rem;
+    .branch-lines {
+      margin-top: -13vw;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .route-lines path {
-      stroke-dasharray: 1;
-      animation: draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
-    .route-lines path:not([data-line="main"]) {
-      animation-delay: 0.25s;
-    }
-
-    .route-trace {
-      animation: trace-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
-
-  /* Delivery route */
-  #delivery {
-    padding-top: clamp(3rem, 4vw, 3.5rem);
-  }
-
-  .stops {
-    position: relative;
-    margin-top: 3.5rem;
-  }
-
-  .stops::before {
-    content: "";
-    position: absolute;
-    left: 10px;
-    top: 28px;
-    bottom: 0;
-    width: 12px;
-    border-radius: 6px;
-    background: var(--color-blue);
-  }
-
-  .stop {
-    position: relative;
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    column-gap: 0.75rem;
-    padding-bottom: 2.75rem;
-  }
-
-  .stop:last-child {
-    padding-bottom: 0;
-  }
-
-  .stop svg {
-    overflow: visible;
-    grid-row: span 2;
-  }
-
-  .stop path {
-    fill: none;
-    stroke-width: 12;
-    stroke-linecap: round;
-  }
-
-  .stop[data-line="checks"] path {
-    stroke: var(--color-ice);
-  }
-
-  .stop[data-line="traffic"] path {
-    stroke: var(--color-deep);
-  }
-
-  .stop[data-line="machines"] path {
-    stroke: var(--color-text);
-  }
-
-  .stop circle {
-    fill: var(--color-ground);
-    stroke: var(--color-text);
-    stroke-width: 5;
-  }
-
-  .stop:target circle {
-    fill: var(--color-blue);
-  }
-
-  .stop h3 {
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-    font-weight: 700;
-    font-stretch: 86%;
-    line-height: 1.1;
-    padding-block: 0.5rem 0.6rem;
-  }
-
-  .stop > div {
-    max-width: 62ch;
-    font-size: 1.1875rem;
-    line-height: 1.5;
-  }
-
-  @media (min-width: 64rem) {
-    .stop {
-      grid-template-columns: 96px 19rem minmax(0, 1fr);
-      padding-bottom: 3.25rem;
-    }
-
-    .stop svg {
-      grid-row: auto;
-    }
-
-    .stop > div {
-      padding-top: 0.75rem;
+    .branch-lines {
+      animation: reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
   }
 }
 
-@keyframes draw {
+@keyframes reveal {
   from {
-    stroke-dashoffset: 1;
+    clip-path: inset(0 100% 0 0);
   }
-}
-
-@keyframes trace-in {
-  from {
-    opacity: 0;
+  to {
+    clip-path: inset(0);
   }
 }

@@ -9,10 +9,16 @@ const archivo = Archivo({
   variable: "--font-archivo",
 });
 
+const title = "Nuran Sahabandu — Full-stack developer focused on DevOps";
+const description =
+  "Portfolio of Nuran Sahabandu, a software engineering undergraduate at SLIIT and full-stack developer focused on DevOps.";
+
 export const metadata: Metadata = {
-  title: "Nuran Sahabandu — Portfolio",
-  description:
-    "Portfolio of Nuran Sahabandu, a software engineering undergraduate at SLIIT and full-stack developer focused on DevOps.",
+  metadataBase: new URL("https://nuran-sahabandu-portofolio.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: "Nuran Sahabandu", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
